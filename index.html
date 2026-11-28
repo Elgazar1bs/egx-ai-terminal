@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="navy">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#050811" />
+<title>EGX VIP AI PRO | المحطة السحابية الذكية للمضاربة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="navy"] {
+    --bg: #050811; --bg2: #0a1020; --card: #0f172a; --card2: #16213e;
+    --border: rgba(245, 158, 11, 0.28); --border-subtle: #1e293b;
+    --text: #f8fafc; --muted: #94a3b8; --accent: #3b82f6; --gold: #f59e0b;
+    --gold-light: #fde68a; --gold-grad: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+    --green: #10b981; --green-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --red: #ef4444; --red-grad: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    --ai-grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+  }
+  [data-theme="charcoal"] {
+    --bg: #09090b; --bg2: #121215; --card: #18181b; --card2: #222226;
+    --border: rgba(234, 179, 8, 0.32); --border-subtle: #27272a;
+    --text: #fafafa; --muted: #a1a1aa; --accent: #eab308; --gold: #eab308;
+    --gold-light: #fef08a; --gold-grad: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
+    --green: #22c55e; --red: #ef4444;
+  }
+  [data-theme="emerald"] {
+    --bg: #030e0a; --bg2: #061812; --card: #0a241b; --card2: #103327;
+    --border: rgba(16, 185, 129, 0.32); --border-subtle: #164234;
+    --text: #ecfdf5; --muted: #a7f3d0; --accent: #10b981; --gold: #fbbf24;
+    --gold-light: #fde68a; --gold-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --green: #34d399; --red: #f87171;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh;
+    overflow-x: hidden; padding-top: env(safe-area-inset-top);
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+  button, input, select, textarea { font-family: 'Cairo', sans-serif; }
+
+  /* Header */
+  .vip-header {
+    background: linear-gradient(180deg, rgba(15,23,42,0.98) 0%, rgba(5,8,17,0.96) 100%);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
+    padding: 10px 14px;
+  }
+  .vip-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .vip-logo { display: flex; align-items: center; gap: 7px; }
+  .vip-crown {
+    background: var(--gold-grad); color: #050811; font-weight: 900; font-size: 11px;
+    padding: 3px 9px; border-radius: 99px; box-shadow: 0 0 12px rgba(245,158,11,0.4);
+  }
+  .vip-title {
+    font-size: 15px; font-weight: 900;
+    background: linear-gradient(90deg, #fff, var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800;
+    padding: 3px 9px; border-radius: 99px; background: rgba(16,185,129,0.14);
+    border: 1px solid rgba(16,185,129,0.35); color: #34d399; cursor: pointer;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 8px var(--green); animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(1.3);} }
+
+  /* Ticker Strip */
+  .ticker-strip { display: flex; gap: 7px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
+  .ticker-strip::-webkit-scrollbar { display: none; }
+  .stock-pill {
+    flex: 0 0 auto; padding: 6px 12px; border-radius: 10px; background: var(--card2);
+    border: 1px solid var(--border-subtle); color: var(--text); font-weight: 700; font-size: 12px;
+    cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px;
+  }
+  .stock-pill.active {
+    background: var(--gold-grad); color: #050811; border-color: var(--gold);
+    font-weight: 900; box-shadow: 0 4px 12px rgba(245,158,11,0.3);
+  }
+
+  /* Layout */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: 13px; }
+  .panel {
+    background: linear-gradient(165deg, var(--card) 0%, var(--bg2) 100%);
+    border: 1px solid var(--border); border-radius: 18px; padding: 15px; box-shadow: var(--shadow);
+  }
+  .panel-title {
+    font-size: 15.5px; font-weight: 900; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .muted { color: var(--muted); font-size: 12px; }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border-subtle); background: var(--card2); color: var(--text);
+    padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: 0.16s; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:hover { border-color: var(--gold); }
+  .btn-vip { background: var(--gold-grad); color: #050811; border: none; font-weight: 900; }
+  .btn-green { background: var(--green-grad); color: #03150e; border: none; font-weight: 900; }
+  .btn-red { background: var(--red-grad); color: #fff; border: none; font-weight: 900; }
+  .btn-ai { background: var(--ai-grad); color: #fff; border: none; font-weight: 900; box-shadow: 0 4px 15px rgba(139,92,246,0.35); }
+  .btn-primary { background: var(--accent); color: #fff; border: none; }
+
+  .bar-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+  /* Inputs & Grids */
+  .inp, select, textarea {
+    width: 100%; background: rgba(5, 8, 17, 0.78); border: 1px solid var(--border-subtle);
+    color: var(--text); padding: 9px 11px; border-radius: 10px; font-size: 13px; outline: none;
+  }
+  .inp:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 9px; }
+
+  .box-sub {
+    background: rgba(5, 8, 17, 0.62); border: 1px solid var(--border-subtle);
+    border-radius: 14px; padding: 12px;
+  }
+
+  /* Hero Price Card (Page 1) */
+  .hero-price-box {
+    background: linear-gradient(145deg, rgba(22,33,62,0.92), rgba(10,16,32,0.96));
+    border: 1px solid rgba(245,158,11,0.42); border-radius: 16px; padding: 15px;
+  }
+  .price-big { font-size: 36px; font-weight: 900; letter-spacing: -0.5px; color: #fff; }
+
+  /* Quick Buy / Sell Shortcuts */
+  .action-shortcut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .btn-buy-big {
+    background: var(--green-grad); color: #03150e; border: none; border-radius: 14px;
+    padding: 12px; font-size: 14px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(16,185,129,0.28); display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .btn-sell-big {
+    background: var(--red-grad); color: #fff; border: none; border-radius: 14px;
+    padding: 12px; font-size: 14px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(239,68,68,0.28); display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+
+  /* Decision Banner */
+  .decision-banner { border-radius: 14px; padding: 13px; border: 1px solid var(--border); margin-bottom: 12px; }
+  .dec-buy { background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(5,150,105,0.08)); border-color: rgba(16,185,129,0.5); }
+  .dec-sell { background: linear-gradient(135deg, rgba(239,68,68,0.22), rgba(185,28,28,0.08)); border-color: rgba(239,68,68,0.55); }
+  .dec-wait { background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(180,83,9,0.08)); border-color: rgba(245,158,11,0.5); }
+
+  /* AI Report Box */
+  .ai-report-box {
+    background: linear-gradient(145deg, rgba(99,102,241,0.14), rgba(15,23,42,0.92));
+    border: 1px solid rgba(139,92,246,0.45); border-radius: 14px; padding: 13px; margin-bottom: 12px;
+  }
+
+  /* Levels Pills */
+  .sr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 10px 0; }
+  .sr-card {
+    background: rgba(5,8,17,0.75); border: 1px solid var(--border-subtle);
+    border-radius: 12px; padding: 9px; text-align: center;
+  }
+  .sr-val { font-size: 16px; font-weight: 900; margin-top: 2px; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; margin-top: 8px; border-radius: 12px; border: 1px solid var(--border-subtle); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: right; }
+  th { background: rgba(5,8,17,0.88); color: var(--gold-light); padding: 9px; font-weight: 800; white-space: nowrap; }
+  td { padding: 8px 9px; border-top: 1px solid var(--border-subtle); white-space: nowrap; }
+
+  .tag { padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; display: inline-block; }
+  .tag-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+  .tag-red { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+  .tag-gold { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.38); }
+  .tag-ai { background: rgba(139,92,246,0.2); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.45); }
+
+  .liq-bar { height: 10px; background: var(--red); border-radius: 99px; overflow: hidden; display: flex; margin: 7px 0; }
+  .liq-buy { background: var(--green); height: 100%; transition: 0.4s; }
+
+  canvas { width: 100%; height: 200px; background: rgba(5,8,17,0.82); border-radius: 12px; border: 1px solid var(--border-subtle); display: block; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(10, 16, 32, 0.98); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 200;
+  }
+  .nav-item {
+    background: none; border: none; color: var(--muted); font-size: 10.5px; font-weight: 800;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    cursor: pointer; padding: 5px 2px; border-radius: 10px;
+  }
+  .nav-item.active { color: var(--gold); background: rgba(245,158,11,0.14); }
+  .nav-item span.ico { font-size: 17px; }
+
+  .view-section { display: none; flex-direction: column; gap: 13px; }
+  .view-section.active { display: flex; }
+
+  /* Modal */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    z-index: 999; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 16px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="vip-header">
+    <div class="vip-brand-row">
+      <div class="vip-logo">
+        <span class="vip-crown">👑 AI CLOUD</span>
+        <span class="vip-title">EGX TERMINAL</span>
+      </div>
+      <div class="bar-row">
+        <span class="sync-pill" onclick="syncAllSources(true)" title="تحديث من السحابة والبورصة">
+          <span class="live-dot"></span>
+          <span id="syncStatusText">متصل بالسحابة</span>
+        </span>
+        <button class="btn btn-ai" style="padding:4px 9px;" onclick="runGeminiLiveAnalysis()">✨ تحليل AI</button>
+      </div>
+    </div>
+    <div class="ticker-strip" id="quickStockTabs"></div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ================= PAGE 1: LIVE CLOUD & AUTO PRICES ================= -->
+    <section class="view-section active" id="sec-prices">
+      <div class="panel">
+        <div class="panel-title">
+          <span>💹 الأسعار اللحظية والتحديث السحابي التلقائي</span>
+          <div class="bar-row">
+            <span class="tag tag-gold" id="sessionStatusTag">فحص الجلسة...</span>
+            <button class="btn btn-green" onclick="syncAllSources(true)">🔄 تحديث الآن</button>
+          </div>
+        </div>
+
+        <!-- Cloud & Live Feed Status -->
+        <div class="box-sub" style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>☁️ حالة المزامنة السحابية:</strong> <span id="cloudSourceLabel" style="color:var(--gold);">جاري فحص السحابة...</span>
+            <div class="muted" id="lastSyncTimestamp">آخر مزامنة: —</div>
+          </div>
+          <label class="muted" style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+            <input type="checkbox" id="autoFetchToggle" checked onchange="toggleAutoFetch()"> تحديث تلقائي كل 30 ثانية
+          </label>
+        </div>
+
+        <!-- Hero Price Card -->
+        <div class="hero-price-box" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="tag tag-gold" id="p1TickerBadge">EGX: TMGH.CA</span>
+              <span class="tag tag-green" id="p1ShariahBadge">الشريعة ☪</span>
+              <h2 id="p1StockName" style="font-size:17px; font-weight:900; margin-top:5px;">مجموعة طلعت مصطفى القابضة</h2>
+            </div>
+            <button class="btn btn-vip" onclick="switchTab('scalp')">🎯 اذهب لقرار الشراء/البيع ⬅</button>
+          </div>
+
+          <div style="display:flex; align-items:baseline; gap:10px; margin:8px 0;">
+            <span class="price-big" id="p1Price">79.24</span>
+            <span style="font-weight:800; font-size:15px;">ج.م</span>
+            <span id="p1Change" class="tag tag-green">+0.29 (+0.37%) ▲</span>
+          </div>
+
+          <div class="grid-4" style="margin-top:8px;">
+            <div class="sr-card"><div class="muted">الإغلاق السابق</div><div class="sr-val" id="p1Prev">78.95</div></div>
+            <div class="sr-card"><div class="muted">أدنى سعر اليوم</div><div class="sr-val" id="p1Low" style="color:var(--red);">78.30</div></div>
+            <div class="sr-card"><div class="muted">أعلى سعر اليوم</div><div class="sr-val" id="p1High" style="color:var(--green);">79.50</div></div>
+            <div class="sr-card"><div class="muted">حجم / سيولة</div><div class="sr-val" id="p1Vol" style="font-size:12px; color:var(--gold);">3.31M</div></div>
+          </div>
+
+          <div class="bar-row" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border-subtle);">
+            <input type="number" step="0.001" class="inp" id="manualPriceInp" placeholder="تثبيت سعر من Thndr..." style="max-width:200px;">
+            <button class="btn btn-primary" onclick="applyManualPrice()">📌 تثبيت وحفظ السعر</button>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="box-sub" style="margin-bottom:12px;">
+          <div class="panel-title" style="font-size:13.5px;">
+            <span>📈 حركة السعر ومستويات الدعم والمقاومة</span>
+            <div class="bar-row">
+              <button class="btn btn-vip" onclick="drawChart('week')">أسبوع</button>
+              <button class="btn" onclick="drawChart('month')">شهر</button>
+            </div>
+          </div>
+          <canvas id="priceChart" width="900" height="200"></canvas>
+        </div>
+
+        <!-- Watchlist Table -->
+        <div class="box-sub">
+          <div class="panel-title" style="font-size:14px;">
+            <span>📋 جدول أسعار الأسهم المتابعة (محدث تلقائياً)</span>
+            <button class="btn btn-vip" onclick="openAddModal()">➕ إضافة سهم</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>السهم</th><th>السعر الحالي</th><th>التغير</th><th>أدنى - أعلى</th><th>قرار المضاربة</th></tr>
+              </thead>
+              <tbody id="pricesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2: AI DAILY REPORT + SCALPING DECISION + S/R ================= -->
+    <section class="view-section" id="sec-scalp">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🎯 التقرير الذكي وقرار الشراء والبيع للمضاربة</span>
+          <div class="bar-row">
+            <span class="tag tag-gold" id="scalpStockBadge">TMGH.CA</span>
+            <button class="btn btn-ai" onclick="runGeminiLiveAnalysis()">✨ تحديث التحليل بـ Gemini AI</button>
+          </div>
+        </div>
+
+        <!-- 1. SCALPING DECISION & INSTANT BUY/SELL SHORTCUTS -->
+        <div class="decision-banner dec-buy" id="scalpDecisionBox">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong style="font-size:15px;" id="scalpHeadline">🟢 قرار المضاربة الآن: شراء / ارتداد من الدعم</strong>
+            <span class="tag tag-green" id="scalpConfidence">قوة الإشارة: 88%</span>
+          </div>
+          <p id="scalpReason" style="font-size:12.5px; margin-top:5px; line-height:1.6;">
+            السعر يتداول قرب منطقة ارتكاز قوية مع تفوق نسبي على المؤشر وسيولة شرائية داعمة.
+          </p>
+
+          <!-- Direct Buy / Sell Action Shortcuts -->
+          <div class="action-shortcut-grid">
+            <button class="btn-buy-big" onclick="executeQuickTrade('BUY')">
+              <span>🟢 اختصار شراء الآن (<span id="btnBuyCode">TMGH</span>)</span>
+              <span style="font-size:11.5px; opacity:0.9;">بسعر <span id="btnBuyPrice">79.24</span> ج.م • حفظ بالمحفظة</span>
+            </button>
+            <button class="btn-sell-big" onclick="executeQuickTrade('SELL')">
+              <span>🔴 اختصار بيع الآن (<span id="btnSellCode">TMGH</span>)</span>
+              <span style="font-size:11.5px; opacity:0.95;">جني ربح / إغلاق عند <span id="btnSellPrice">79.24</span> ج.م</span>
+            </button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800; margin-top:6px;">
+            <span style="color:var(--green);" id="scalpBuyFlow">سيولة شرائية: 74%</span>
+            <span style="color:var(--red);" id="scalpSellFlow">سيولة بيعية: 26%</span>
+          </div>
+          <div class="liq-bar"><div class="liq-buy" id="scalpLiqBar" style="width:74%;"></div></div>
+        </div>
+
+        <!-- 2. GEMINI AI CLOUD & LIVE REPORT SECTION -->
+        <div class="ai-report-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <strong style="color:#c4b5fd; font-size:14px;">🤖 تقرير Gemini AI السحابي واللحظي</strong>
+            <div class="bar-row">
+              <span class="tag tag-ai" id="aiReportTimestamp">محدث سحابياً</span>
+              <button class="btn" style="padding:3px 9px;" onclick="copyScalpReport()">📋 نسخ</button>
+            </div>
+          </div>
+          <div id="aiReportContent" style="font-size:12.5px; line-height:1.75; white-space:pre-line;">
+            جاري تحميل أحدث تحليل من السحابة... يمكنك أيضاً الضغط على زر «✨ تحديث التحليل بـ Gemini AI» للحصول على تحليل لحظي مخصص للسهم.
+          </div>
+        </div>
+
+        <!-- 3. SUPPORT & RESISTANCE LEVELS -->
+        <div class="box-sub" style="margin-bottom:12px;">
+          <div class="panel-title" style="font-size:14px;">
+            <span>📊 مستويات الدعم والمقاومة وأهداف المضاربة (<span id="srStockName">TMGH</span>)</span>
+            <button class="btn" onclick="openEditLevelsModal()">✏️ تعديل المستويات</button>
+          </div>
+
+          <div class="sr-grid" id="srCardsGrid"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>المستوى الفني</th><th>السعر (ج.م)</th><th>الفرق عن السعر الحالي</th><th>قرار المضارب</th></tr>
+              </thead>
+              <tbody id="srTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. DAILY MARKET SUMMARY TABLE (TMGH & LUTS vs EGX30 & EGX33) -->
+        <div class="box-sub">
+          <div class="panel-title" style="font-size:14.5px;">
+            <span>📰 ملخص السوق والمؤشرات (TMGH & LUTS)</span>
+            <div class="bar-row">
+              <button class="btn btn-primary" onclick="saveDailyReportToArchive()">💾 حفظ بالأرشيف</button>
+              <button class="btn" onclick="openUpdateReportModal()">✏️ تعديل المؤشرات</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:10px;">
+            <table>
+              <thead>
+                <tr><th>السهم / المؤشر</th><th>الإغلاق / الحالي</th><th>التغير</th><th>النطاق اليومي</th><th>السيولة / الحجم</th></tr>
+              </thead>
+              <tbody id="dailyReportTableBody"></tbody>
+            </table>
+          </div>
+          <div class="grid-2" id="dailyReportDetails"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: RADAR ================= -->
+    <section class="view-section" id="sec-radar">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🏆 رادار فرص المضاربة في البورصة المصرية</span>
+          <span class="tag tag-gold">مرتب حسب الإشارة</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <input type="text" class="inp" id="radarSearch" placeholder="🔍 ابحث بالرمز أو الاسم..." oninput="renderRadar()">
+          <select id="radarFilter" onchange="renderRadar()">
+            <option value="all">جميع الأسهم</option>
+            <option value="buy">إشارة شراء الآن 🟢</option>
+            <option value="shariah">الأسهم المتوافقة مع الشريعة ☪</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>السهم</th><th>السعر</th><th>الدعم</th><th>المقاومة 1</th><th>الوقف</th><th>القرار</th></tr>
+            </thead>
+            <tbody id="radarTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4: SAVED PORTFOLIO & ARCHIVE ================= -->
+    <section class="view-section" id="sec-portfolio">
+      <div class="panel">
+        <div class="panel-title">
+          <span>💼 صفقاتي المحفوظة وسجل الشراء والبيع</span>
+          <div class="bar-row">
+            <button class="btn btn-green" onclick="exportFullBackup()">⬇ تصدير نسخة</button>
+            <label class="btn btn-primary" style="cursor:pointer;">
+              ⬆ استعادة نسخة
+              <input type="file" accept=".json" style="display:none;" onchange="importFullBackup(event)">
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="sr-card"><div class="muted">إجمالي رأس المال</div><div class="sr-val" id="portTotalCost">0 ج.م</div></div>
+          <div class="sr-card"><div class="muted">القيمة الحالية</div><div class="sr-val" id="portMarketVal">0 ج.م</div></div>
+          <div class="sr-card"><div class="muted">صافي الربح / الخسارة</div><div class="sr-val" id="portNetPnl">0 ج.م</div></div>
+        </div>
+
+        <div class="box-sub" style="margin-bottom:12px;">
+          <div class="panel-title" style="font-size:14px;">
+            <span>📈 المراكز المفتوحة المحفوظة</span>
+            <button class="btn btn-vip" onclick="manualAddPosition()">➕ إضافة صفقة</button>
+          </div>
+          <div id="positionsList"></div>
+        </div>
+
+        <div class="box-sub" style="margin-bottom:12px;">
+          <div class="panel-title" style="font-size:14px;">
+            <span>⚡ سجل أوامر الشراء والبيع السريعة</span>
+            <button class="btn btn-red" style="padding:3px 8px;" onclick="clearTradeLogs()">مسح</button>
+          </div>
+          <div id="tradeLogsList" style="max-height:170px; overflow-y:auto; font-size:12px;"></div>
+        </div>
+
+        <div class="box-sub">
+          <div class="panel-title" style="font-size:14px;"><span>🗂️ أرشيف التقارير المحفوظة</span></div>
+          <div id="reportArchiveList" style="max-height:160px; overflow-y:auto; font-size:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 5: CLOUD & GEMINI AI SETTINGS ================= -->
+    <section class="view-section" id="sec-settings">
+      <div class="panel">
+        <div class="panel-title">
+          <span>⚙️ إعدادات الربط السحابي والذكاء الاصطناعي (Gemini AI)</span>
+          <span class="tag tag-ai">Cloud + AI Ready</span>
+        </div>
+
+        <!-- Gemini API Key Setup -->
+        <div class="box-sub" style="margin-bottom:12px; border-color:rgba(139,92,246,0.5);">
+          <div style="font-weight:900; color:#c4b5fd; margin-bottom:5px;">🤖 1. مفتاح Gemini AI للتحليل اللحظي المباشر</div>
+          <p class="muted" style="margin-bottom:8px;">أدخل مفتاح Gemini API المجاني (من Google AI Studio) ليقوم التطبيق بتوليد تقارير وقرارات مضاربة ذكية بضغطة زر في أي لحظة.</p>
+          <div class="bar-row">
+            <input type="password" class="inp" id="geminiKeyInp" placeholder="AIzaSy..." style="flex:1;">
+            <button class="btn btn-ai" onclick="saveAiAndCloudSettings()">💾 حفظ الإعدادات</button>
+          </div>
+        </div>
+
+        <!-- Cloud Data URL Setup -->
+        <div class="box-sub" style="margin-bottom:12px; border-color:var(--gold);">
+          <div style="font-weight:900; color:var(--gold); margin-bottom:5px;">☁️ 2. رابط التحديث السحابي التلقائي (GitHub Cloud JSON)</div>
+          <p class="muted" style="margin-bottom:8px;">إذا رفعت التطبيق على نفس مستودع GitHub/Netlify سيعمل تلقائياً من <code>./data.json</code>، أو يمكنك وضع رابط Raw GitHub هنا:</p>
+          <input type="text" class="inp" id="cloudUrlInp" value="./data.json" placeholder="https://raw.githubusercontent.com/USER/REPO/main/data.json">
+        </div>
+
+        <div class="box-sub" style="margin-bottom:12px;">
+          <div style="font-weight:800; margin-bottom:6px;">🎨 مظهر الواجهة والنسخ الاحتياطي</div>
+          <div class="bar-row">
+            <button class="btn btn-vip" onclick="setTheme('navy')">👑 الكحلي</button>
+            <button class="btn" onclick="setTheme('charcoal')">🖤 الفحمي</button>
+            <button class="btn" onclick="setTheme('emerald')">💚 الزمردي</button>
+            <button class="btn btn-green" onclick="exportFullBackup()">📥 حفظ نسخة JSON</button>
+            <button class="btn btn-red" onclick="resetDefaultData()">🔄 ضبط المصنع</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('prices', this)"><span class="ico">💹</span><span>1. الأسعار</span></button>
+    <button class="nav-item" onclick="switchTab('scalp', this)"><span class="ico">🎯</span><span>2. التقرير والقرار</span></button>
+    <button class="nav-item" onclick="switchTab('radar', this)"><span class="ico">🏆</span><span>الرادار</span></button>
+    <button class="nav-item" onclick="switchTab('portfolio', this)"><span class="ico">💼</span><span>محفظتي</span></button>
+    <button class="nav-item" onclick="switchTab('settings', this)"><span class="ico">⚙️</span><span>الربط والـ AI</span></button>
+  </nav>
+
+  <!-- Modals -->
+  <div class="modal-bg" id="editLevelsModal">
+    <div class="modal-box">
+      <div class="panel-title"><span>✏️ تعديل مستويات الدعم والمقاومة</span><button class="btn" onclick="closeModal('editLevelsModal')">✖</button></div>
+      <div class="grid-2">
+        <div><label class="muted">الدعم الأول (شراء)</label><input type="number" step="0.001" class="inp" id="edSup1"></div>
+        <div><label class="muted">وقف الخسارة</label><input type="number" step="0.001" class="inp" id="edStop"></div>
+        <div><label class="muted">المقاومة 1 (هدف 1)</label><input type="number" step="0.001" class="inp" id="edRes1"></div>
+        <div><label class="muted">المقاومة 2 (هدف 2)</label><input type="number" step="0.001" class="inp" id="edRes2"></div>
+      </div>
+      <div class="bar-row" style="margin-top:12px;">
+        <button class="btn btn-vip" onclick="saveEditedLevels()">✅ حفظ</button>
+        <button class="btn" onclick="closeModal('editLevelsModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="updateReportModal">
+    <div class="modal-box">
+      <div class="panel-title"><span>✏️ تحديث مؤشرات السوق</span><button class="btn" onclick="closeModal('updateReportModal')">✖</button></div>
+      <div style="margin-bottom:8px;"><label class="muted">تاريخ الجلسة</label><input class="inp" id="repDateInp"></div>
+      <div class="grid-2">
+        <div><label class="muted">مؤشر EGX30</label><input class="inp" id="repEgx30Val"></div>
+        <div><label class="muted">تغير EGX30 (%)</label><input type="number" step="0.01" class="inp" id="repEgx30Chg"></div>
+        <div><label class="muted">مؤشر EGX33</label><input class="inp" id="repEgx33Val"></div>
+        <div><label class="muted">تغير EGX33 (%)</label><input type="number" step="0.01" class="inp" id="repEgx33Chg"></div>
+      </div>
+      <div class="bar-row" style="margin-top:12px;">
+        <button class="btn btn-vip" onclick="saveMarketReportMeta()">✅ حفظ</button>
+        <button class="btn" onclick="closeModal('updateReportModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="addStockModal">
+    <div class="modal-box">
+      <div class="panel-title"><span>➕ إضافة سهم جديد</span><button class="btn" onclick="closeModal('addStockModal')">✖</button></div>
+      <div class="grid-2">
+        <div><label class="muted">رمز السهم</label><input class="inp" id="newCode" placeholder="COMI"></div>
+        <div><label class="muted">اسم الشركة</label><input class="inp" id="newName" placeholder="البنك التجاري الدولي"></div>
+        <div><label class="muted">السعر الحالي</label><input type="number" step="0.001" class="inp" id="newPrice" placeholder="82.40"></div>
+        <div><label class="muted">الدعم</label><input type="number" step="0.001" class="inp" id="newSup" placeholder="80.00"></div>
+        <div><label class="muted">المقاومة 1</label><input type="number" step="0.001" class="inp" id="newRes1" placeholder="86.50"></div>
+        <div><label class="muted">وقف الخسارة</label><input type="number" step="0.001" class="inp" id="newStop" placeholder="77.80"></div>
+      </div>
+      <div class="bar-row" style="margin-top:12px;">
+        <button class="btn btn-vip" onclick="saveNewStock()">✅ إضافة وحفظ</button>
+        <button class="btn" onclick="closeModal('addStockModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const defaultStocks = [
+  { code:"TMGH", name:"مجموعة طلعت مصطفى القابضة", price:79.24, prev:78.95, low:78.30, high:79.50, vol:"3.31M", support:78.30, res1:80.88, res2:81.70, stop:76.50, accum:87, shariah:true, news:"شراء داخليين بـ 450 ألف سهم يعزز التجميع المؤسسي عند مضاعف ربحية 9.34x." },
+  { code:"LUTS", name:"لوتس للتنمية الزراعية", price:0.667, prev:0.626, low:0.599, high:0.687, vol:"100.65M", support:0.620, res1:0.700, res2:0.745, stop:0.599, accum:91, shariah:true, news:"قفزة سيولة 100.65 مليون سهم قبل إدراج أسهم زيادة رأس المال وحذف حق الاكتتاب 1 ديسمبر." },
+  { code:"COMI", name:"البنك التجاري الدولي", price:82.40, prev:81.50, low:81.10, high:83.00, vol:"1.95M", support:80.00, res1:86.50, res2:91.00, stop:77.80, accum:84, shariah:false, news:"استقرار أعلى 80 جنيه بدعم من مشتريات المؤسسات الأجنبية." },
+  { code:"PHDC", name:"بالم هيلز للتعمير", price:6.45, prev:6.32, low:6.28, high:6.55, vol:"18.4M", support:6.15, res1:7.05, res2:7.60, stop:5.90, accum:88, shariah:true, news:"زخم شرائي في قطاع العقارات مع اختراق مقاومات قصيرة الأجل." },
+  { code:"FWRY", name:"فوري لتكنولوجيا البنوك", price:8.25, prev:8.10, low:8.05, high:8.40, vol:"14.2M", support:7.95, res1:8.95, res2:9.60, stop:7.65, accum:85, shariah:true, news:"تجميع واضح أعلى مستوى 8 جنيهات." },
+  { code:"ABUK", name:"أبوقير للأسمدة", price:59.20, prev:58.40, low:58.00, high:59.80, vol:"1.12M", support:57.50, res1:63.50, res2:68.00, stop:55.50, accum:83, shariah:true, news:"تماسك أعلى الدعم الرئيسي 57.50 جنيه." }
+];
+
+let stocks = JSON.parse(localStorage.getItem('egx_cloud_stocks')) || defaultStocks;
+let activeCode = localStorage.getItem('egx_cloud_active') || 'TMGH';
+let geminiApiKey = localStorage.getItem('egx_gemini_key') || '';
+let cloudDataUrl = localStorage.getItem('egx_cloud_url') || './data.json';
+
+let reportMeta = JSON.parse(localStorage.getItem('egx_cloud_rep_meta')) || {
+  dateTitle: "إغلاق الخميس 26 نوفمبر 2026",
+  egx30Val: "50,311.78", egx30Chg: -0.45,
+  egx33Val: "6,088.89", egx33Chg: -0.10,
+  aiSummary: "📊 الملخص السحابي الذكي:\n• طلعت مصطفى (TMGH): تفوق نسبي على المؤشر العام مع تجميع مؤسسي أعلى دعم 78.30 ج.م، والمستهدف المضاربي 80.88 – 81.70 ج.م.\n• لوتس الزراعية (LUTS): سيولة استثنائية تجاوزت 100.6 مليون سهم، الدعم 0.620 ج.م والمقاومة 0.700 ج.م مع الالتزام الصارم بوقف الخسارة عند 0.599 ج.م."
+};
+
+let positions = JSON.parse(localStorage.getItem('egx_cloud_positions')) || [
+  { code:"TMGH", shares:300, avgPrice:76.50 },
+  { code:"LUTS", shares:25000, avgPrice:0.615 }
+];
+let tradeLogs = JSON.parse(localStorage.getItem('egx_cloud_logs')) || [];
+let reportArchive = JSON.parse(localStorage.getItem('egx_cloud_archive')) || [];
+let autoFetchTimer = null;
+
+function persistData() {
+  localStorage.setItem('egx_cloud_stocks', JSON.stringify(stocks));
+  localStorage.setItem('egx_cloud_active', activeCode);
+  localStorage.setItem('egx_cloud_rep_meta', JSON.stringify(reportMeta));
+  localStorage.setItem('egx_cloud_positions', JSON.stringify(positions));
+  localStorage.setItem('egx_cloud_logs', JSON.stringify(tradeLogs));
+  localStorage.setItem('egx_cloud_archive', JSON.stringify(reportArchive));
+}
+
+function saveAiAndCloudSettings() {
+  geminiApiKey = document.getElementById('geminiKeyInp').value.trim();
+  cloudDataUrl = document.getElementById('cloudUrlInp').value.trim() || './data.json';
+  localStorage.setItem('egx_gemini_key', geminiApiKey);
+  localStorage.setItem('egx_cloud_url', cloudDataUrl);
+  beep('buy');
+  alert('✅ تم حفظ مفتاح Gemini AI ورابط التحديث السحابي!');
+  syncAllSources(true);
+}
+
+// Navigation
+function switchTab(tabId, btnEl) {
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + tabId).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  else {
+    const idx = { prices:0, scalp:1, radar:2, portfolio:3, settings:4 }[tabId];
+    const btns = document.querySelectorAll('.nav-item');
+    if (btns[idx]) btns[idx].classList.add('active');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (tabId === 'prices') drawChart('week');
+}
+
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('egx_cloud_theme', t);
+}
+if (localStorage.getItem('egx_cloud_theme')) setTheme(localStorage.getItem('egx_cloud_theme'));
+
+function beep(type) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.connect(g); g.connect(ctx.destination);
+    osc.frequency.value = type === 'buy' ? 760 : 340;
+    g.gain.setValueAtTime(0.12, ctx.currentTime);
+    osc.start(); osc.stop(ctx.currentTime + 0.18);
+  } catch(e) {}
+}
+
+// ================= 1. CLOUD SYNC (data.json from GitHub Actions) + 2. LIVE YAHOO FEED =================
+async function syncFromCloudJson() {
+  try {
+    const sep = cloudDataUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${cloudDataUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return false;
+    const cloud = await res.json();
+    if (cloud && Array.isArray(cloud.stocks)) {
+      cloud.stocks.forEach(cs => {
+        const local = stocks.find(x => x.code === cs.code);
+        if (local) {
+          Object.assign(local, cs);
+        } else {
+          stocks.push(cs);
+        }
+      });
+      if (cloud.reportMeta) Object.assign(reportMeta, cloud.reportMeta);
+      return cloud.updatedAt || 'السحابة متصلة';
+    }
+  } catch (e) {}
+  return false;
+}
+
+async function fetchYahooQuote(symbol) {
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.CA?interval=1d&range=2d`;
+  const proxies = [
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+    `https://corsproxy.io/?${encodeURIComponent(url)}`
+  ];
+  for (const pUrl of proxies) {
+    try {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), 4500);
+      const res = await fetch(pUrl, { signal: controller.signal });
+      clearTimeout(id);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const meta = data?.chart?.result?.[0]?.meta;
+      if (meta && meta.regularMarketPrice) {
+        return {
+          price: meta.regularMarketPrice,
+          prev: meta.chartPreviousClose || meta.previousClose || meta.regularMarketPrice,
+          low: meta.regularMarketDayLow || meta.regularMarketPrice,
+          high: meta.regularMarketDayHigh || meta.regularMarketPrice,
+          vol: meta.regularMarketVolume ? (meta.regularMarketVolume / 1e6).toFixed(2) + 'M' : null
+        };
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function syncAllSources(manual = false) {
+  const statusEl = document.getElementById('syncStatusText');
+  const sourceEl = document.getElementById('cloudSourceLabel');
+  const tsEl = document.getElementById('lastSyncTimestamp');
+  statusEl.innerText = 'جاري المزامنة...';
+
+  const cloudStamp = await syncFromCloudJson();
+  let liveHits = 0;
+  const targets = Array.from(new Set([activeCode, 'TMGH', 'LUTS']));
+  for (const code of targets) {
+    const q = await fetchYahooQuote(code);
+    if (q && q.price > 0) {
+      const s = stocks.find(x => x.code === code);
+      if (s) {
+        s.price = parseFloat(q.price.toFixed(q.price < 2 ? 3 : 2));
+        if (q.prev) s.prev = parseFloat(q.prev.toFixed(q.prev < 2 ? 3 : 2));
+        if (q.low) s.low = parseFloat(q.low.toFixed(q.low < 2 ? 3 : 2));
+        if (q.high) s.high = parseFloat(q.high.toFixed(q.high < 2 ? 3 : 2));
+        if (q.vol) s.vol = q.vol;
+        liveHits++;
+      }
+    }
+  }
+
+  const nowStr = new Date().toLocaleTimeString('ar-EG');
+  if (cloudStamp && liveHits > 0) {
+    statusEl.innerText = 'سحابة AI + بث حي';
+    sourceEl.innerText = `GitHub Cloud (${cloudStamp}) + بث البورصة الحي`;
+  } else if (cloudStamp) {
+    statusEl.innerText = 'محدث من السحابة';
+    sourceEl.innerText = `سحابة GitHub AI (آخر تحديث سحابي: ${cloudStamp})`;
+  } else if (liveHits > 0) {
+    statusEl.innerText = `بث حي (${liveHits})`;
+    sourceEl.innerText = 'Yahoo Finance Live (.CA) - متصل مباشرة';
+  } else {
+    statusEl.innerText = 'محفوظ محلياً';
+    sourceEl.innerText = 'الذاكرة المحلية المحفوظة (جاهز للربط السحابي)';
+  }
+  tsEl.innerText = `آخر فحص: ${nowStr}`;
+  persistData();
+  renderAll();
+  if (manual) beep('buy');
+}
+
+function toggleAutoFetch() {
+  const checked = document.getElementById('autoFetchToggle').checked;
+  if (checked) {
+    syncAllSources(false);
+    autoFetchTimer = setInterval(() => syncAllSources(false), 30000);
+  } else {
+    clearInterval(autoFetchTimer);
+    document.getElementById('syncStatusText').innerText = 'تحديث يدوي';
+  }
+}
+
+// ================= 3. DIRECT GEMINI AI LIVE ANALYSIS =================
+async function runGeminiLiveAnalysis() {
+  const s = stocks.find(x => x.code === activeCode) || stocks[0];
+  switchTab('scalp');
+  const box = document.getElementById('aiReportContent');
+
+  if (!geminiApiKey) {
+    box.innerHTML = `⚠️ <strong>مفتاح Gemini AI غير مُضاف بعد!</strong>\nاذهب إلى تبويب <strong>«⚙️ الربط والـ AI»</strong> بالأسفل وأدخل مفتاح Gemini API المجاني لتشغيل التحليل الفوري، أو اعتمد على التحديث السحابي التلقائي.`;
+    return;
+  }
+
+  box.innerHTML = `⏳ <strong>جاري استشارة Gemini AI لتحليل سهم ${s.name} (${s.code}) لحظياً...</strong>`;
+
+  const promptText = `أنت محلل مالي ومضارب محترف في البورصة المصرية (EGX). حلل السهم التالي باللهجة المصرية الاحترافية المختصرة والواضحة جداً:
+- السهم: ${s.name} (${s.code}.CA)
+- السعر الحالي: ${s.price} جنيه مصري (الإغلاق السابق: ${s.prev} جنيه)
+- نطاق الجلسة: الأدنى ${s.low} - الأعلى ${s.high}
+- الدعم الأول: ${s.support} | المقاومة الأولى: ${s.res1} | المقاومة الثانية: ${s.res2} | وقف الخسارة: ${s.stop}
+- حالة المؤشر الرئيسي EGX30: ${reportMeta.egx30Val} (${reportMeta.egx30Chg}%)
+
+المطلوب في 4 نقاط مركزة فقط:
+1. قرار المضاربة الفوري الآن (شراء ارتداد / بيع جني أرباح / انتظار) ولماذا؟
+2. أفضل نقطة دخول وشراء، وأهداف البيع السريعة.
+3. مستوى وقف الخسارة الصارم.
+4. نصيحة إدارة السيولة للمضارب اليومي.`;
+
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+    });
+    const data = await res.json();
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (reply) {
+      reportMeta.aiSummary = reply;
+      document.getElementById('aiReportTimestamp').innerText = `تحليل Gemini AI حي • ${new Date().toLocaleTimeString('ar-EG')}`;
+      box.innerText = reply;
+      persistData();
+      beep('buy');
+    } else {
+      box.innerText = '❌ تعذر الحصول على رد من Gemini AI. تأكد من صحة مفتاح API في الإعدادات.';
+    }
+  } catch (e) {
+    box.innerText = '❌ خطأ في الاتصال بخادم Gemini AI. تحقق من الإنترنت.';
+  }
+}
+
+// ================= RENDERERS =================
+function selectStock(code) { activeCode = code; persistData(); renderAll(); }
+
+function renderQuickTabs() {
+  document.getElementById('quickStockTabs').innerHTML = stocks.map(s => `
+    <button class="stock-pill ${s.code === activeCode ? 'active' : ''}" onclick="selectStock('${s.code}')">
+      <span>${s.code}</span>
+      <span style="opacity:0.85;font-size:11px;">${s.price}</span>
+    </button>
+  `).join('');
+}
+
+function renderPricesPage() {
+  const s = stocks.find(x => x.code === activeCode) || stocks[0];
+  document.getElementById('p1TickerBadge').innerText = `EGX: ${s.code}.CA`;
+  document.getElementById('p1ShariahBadge').style.display = s.shariah ? 'inline-block' : 'none';
+  document.getElementById('p1StockName').innerText = s.name;
+  document.getElementById('p1Price').innerText = s.price;
+
+  const diff = s.price - s.prev;
+  const pct = ((diff / s.prev) * 100).toFixed(2);
+  const chEl = document.getElementById('p1Change');
+  chEl.innerText = `${diff >= 0 ? '+' : ''}${diff.toFixed(s.price < 2 ? 3 : 2)} (${diff >= 0 ? '+' : ''}${pct}%) ${diff >= 0 ? '▲' : '▼'}`;
+  chEl.className = `tag ${diff >= 0 ? 'tag-green' : 'tag-red'}`;
+
+  document.getElementById('p1Prev').innerText = s.prev;
+  document.getElementById('p1Low').innerText = s.low || s.support;
+  document.getElementById('p1High').innerText = s.high || s.res1;
+  document.getElementById('p1Vol').innerText = s.vol || '—';
+
+  document.getElementById('pricesTableBody').innerHTML = stocks.map(st => {
+    const d = st.price - st.prev;
+    const p = ((d / st.prev) * 100).toFixed(2);
+    const sig = getScalpSignal(st);
+    return `<tr onclick="selectStock('${st.code}')" style="cursor:pointer;">
+      <td><strong>${st.code}</strong> ${st.shariah?'☪':''}<div class="muted">${st.name}</div></td>
+      <td><strong>${st.price} ج.م</strong></td>
+      <td><span class="tag ${d>=0?'tag-green':'tag-red'}">${p>=0?'+':''}${p}%</span></td>
+      <td class="muted">${st.low || st.support} - ${st.high || st.res1}</td>
+      <td><span class="tag ${sig.tagClass}">${sig.shortLabel}</span></td>
+    </tr>`;
+  }).join('');
+
+  drawChart('week');
+}
+
+function applyManualPrice() {
+  const val = parseFloat(document.getElementById('manualPriceInp').value);
+  if (!val || val <= 0) return;
+  const s = stocks.find(x => x.code === activeCode);
+  if (s) {
+    s.price = val;
+    if (val > (s.high || 0)) s.high = val;
+    if (!s.low || val < s.low) s.low = val;
+    persistData();
+    document.getElementById('manualPriceInp').value = '';
+    renderAll();
+    beep('buy');
+  }
+}
+
+function getScalpSignal(s) {
+  const distToSupport = ((s.price - s.support) / s.support) * 100;
+  const distToRes1 = ((s.res1 - s.price) / s.price) * 100;
+
+  if (s.price <= s.stop) {
+    return {
+      type: 'sell', boxClass: 'dec-sell', tagClass: 'tag-red', shortLabel: '🔴 وقف خسارة',
+      headline: `🔴 قرار المضاربة الآن: بيع / تفعيل وقف الخسارة (${s.code})`,
+      confidence: '92% حماية رأس المال',
+      reason: `السعر (${s.price}) كسر مستوى وقف الخسارة (${s.stop}). الأولوية للخروج الفوري لحماية السيولة.`
+    };
+  }
+  if (distToRes1 <= 1.2) {
+    return {
+      type: 'sell', boxClass: 'dec-sell', tagClass: 'tag-red', shortLabel: '🔴 جني أرباح',
+      headline: `🔴 قرار المضاربة الآن: بيع / جني أرباح قرب المقاومة (${s.code})`,
+      confidence: '86% مقاومة قريبة',
+      reason: `السعر (${s.price}) اقترب جداً من المقاومة الأولى (${s.res1}). يُنصح بجني الأرباح الآن.`
+    };
+  }
+  if (distToSupport <= 3.0) {
+    return {
+      type: 'buy', boxClass: 'dec-buy', tagClass: 'tag-green', shortLabel: '🟢 شراء ارتداد',
+      headline: `🟢 قرار المضاربة الآن: شراء مضاربي قرب الدعم (${s.code})`,
+      confidence: `${s.accum}% سيولة شرائية`,
+      reason: `السعر (${s.price}) يتمركز فوق الدعم (${s.support}) مباشرة مع سيولة تجميع ${s.accum}%. الهدف الأول ${s.res1} والوقف ${s.stop}.`
+    };
+  }
+  return {
+    type: 'wait', boxClass: 'dec-wait', tagClass: 'tag-gold', shortLabel: '🟡 احتفاظ / ترقب',
+    headline: `🟡 قرار المضاربة الآن: احتفاظ مع رفع الوقف (${s.code})`,
+    confidence: `${s.accum}% تجميع`,
+    reason: `السعر (${s.price}) في منتصف القناة بين الدعم (${s.support}) والمقاومة (${s.res1}). اجنِ ربحك عند ${s.res1}.`
+  };
+}
+
+function renderScalpAndReportPage() {
+  const s = stocks.find(x => x.code === activeCode) || stocks[0];
+  const sig = getScalpSignal(s);
+
+  document.getElementById('scalpStockBadge').innerText = `${s.code}.CA • ${s.price} ج.م`;
+  const decBox = document.getElementById('scalpDecisionBox');
+  decBox.className = `decision-banner ${sig.boxClass}`;
+  document.getElementById('scalpHeadline').innerText = sig.headline;
+  document.getElementById('scalpConfidence').innerText = sig.confidence;
+  document.getElementById('scalpConfidence').className = `tag ${sig.tagClass}`;
+  document.getElementById('scalpReason').innerText = sig.reason;
+
+  document.getElementById('btnBuyCode').innerText = s.code;
+  document.getElementById('btnBuyPrice').innerText = s.price;
+  document.getElementById('btnSellCode').innerText = s.code;
+  document.getElementById('btnSellPrice').innerText = s.price;
+
+  const buyFlow = Math.min(89, Math.max(40, s.accum - 12));
+  const sellFlow = 100 - buyFlow;
+  document.getElementById('scalpBuyFlow').innerText = `سيولة شرائية: ${buyFlow}%`;
+  document.getElementById('scalpSellFlow').innerText = `سيولة بيعية: ${sellFlow}%`;
+  document.getElementById('scalpLiqBar').style.width = `${buyFlow}%`;
+
+  if (reportMeta.aiSummary) {
+    document.getElementById('aiReportContent').innerText = reportMeta.aiSummary;
+  }
+
+  document.getElementById('srStockName').innerText = `${s.name} (${s.code})`;
+  document.getElementById('srCardsGrid').innerHTML = `
+    <div class="sr-card" style="border-color:rgba(245,158,11,0.5);"><div class="muted">المقاومة 2</div><div class="sr-val" style="color:var(--gold);">${s.res2}</div></div>
+    <div class="sr-card" style="border-color:rgba(245,158,11,0.5);"><div class="muted">المقاومة 1</div><div class="sr-val" style="color:var(--gold);">${s.res1}</div></div>
+    <div class="sr-card" style="border-color:rgba(16,185,129,0.5);"><div class="muted">الدعم 1 (شراء)</div><div class="sr-val" style="color:var(--green);">${s.support}</div></div>
+    <div class="sr-card" style="border-color:rgba(239,68,68,0.5);"><div class="muted">وقف الخسارة</div><div class="sr-val" style="color:var(--red);">${s.stop}</div></div>
+  `;
+
+  const levels = [
+    { label:'المقاومة الثانية (هدف 2)', val:s.res2, act:'تصفية كامل كمية المضاربة' },
+    { label:'المقاومة الأولى (هدف 1)', val:s.res1, act:'بيع 50% وجني أرباح' },
+    { label:'الدعم الأول (منطقة ارتداد)', val:s.support, act:'شراء مضاربي وتمركز' },
+    { label:'الدعم الثاني / وقف الخسارة', val:s.stop, act:'إغلاق الصفقة فوراً' }
+  ];
+  document.getElementById('srTableBody').innerHTML = levels.map(l => {
+    const dist = (((l.val - s.price) / s.price) * 100).toFixed(2);
+    return `<tr>
+      <td><strong>${l.label}</strong></td>
+      <td><strong>${l.val}</strong></td>
+      <td style="color:${dist>=0?'var(--green)':'var(--red)'}; font-weight:800;">${dist>=0?'+':''}${dist}%</td>
+      <td>${l.act}</td>
+    </tr>`;
+  }).join('');
+
+  const tmgh = stocks.find(x => x.code === 'TMGH') || defaultStocks[0];
+  const luts = stocks.find(x => x.code === 'LUTS') || defaultStocks[1];
+  const tPct = (((tmgh.price - tmgh.prev) / tmgh.prev) * 100).toFixed(2);
+  const lPct = (((luts.price - luts.prev) / luts.prev) * 100).toFixed(2);
+
+  document.getElementById('dailyReportTableBody').innerHTML = `
+    <tr>
+      <td><strong>طلعت مصطفى (TMGH.CA) ☪</strong></td>
+      <td><strong>${tmgh.price} ج.م</strong></td>
+      <td><span class="tag ${tPct>=0?'tag-green':'tag-red'}">${tPct>=0?'+':''}${tPct}%</span></td>
+      <td>${tmgh.low || tmgh.support} – ${tmgh.high || tmgh.res1}</td>
+      <td>${tmgh.vol || '3.31M'}</td>
+    </tr>
+    <tr>
+      <td><strong>لوتس الزراعية (LUTS.CA) ☪</strong></td>
+      <td><strong>${luts.price} ج.م</strong></td>
+      <td><span class="tag ${lPct>=0?'tag-green':'tag-red'}">${lPct>=0?'+':''}${lPct}%</span></td>
+      <td>${luts.low || luts.support} – ${luts.high || luts.res1}</td>
+      <td>${luts.vol || '100.65M'}</td>
+    </tr>
+    <tr>
+      <td><strong>المؤشر الرئيسي (EGX30)</strong></td>
+      <td><strong>${reportMeta.egx30Val}</strong></td>
+      <td><span class="tag ${reportMeta.egx30Chg>=0?'tag-green':'tag-red'}">${reportMeta.egx30Chg>=0?'+':''}${reportMeta.egx30Chg}%</span></td>
+      <td>—</td><td>—</td>
+    </tr>
+    <tr>
+      <td><strong>مؤشر الشريعة (EGX33)</strong></td>
+      <td><strong>${reportMeta.egx33Val}</strong></td>
+      <td><span class="tag ${reportMeta.egx33Chg>=0?'tag-green':'tag-red'}">${reportMeta.egx33Chg>=0?'+':''}${reportMeta.egx33Chg}%</span></td>
+      <td>—</td><td>—</td>
+    </tr>
+  `;
+
+  document.getElementById('dailyReportDetails').innerHTML = `
+    <div class="box-sub">
+      <strong style="color:var(--gold);">🏢 ملخص طلعت مصطفى (TMGH.CA)</strong>
+      <p style="font-size:12px; margin-top:4px;">${tmgh.news}</p>
+      <p style="font-size:12px; color:var(--green); margin-top:4px;"><strong>الخطة:</strong> الشراء قرب ${tmgh.support}، والبيع عند ${tmgh.res1} – ${tmgh.res2}، والوقف ${tmgh.stop}.</p>
+    </div>
+    <div class="box-sub">
+      <strong style="color:var(--gold);">🌾 ملخص لوتس الزراعية (LUTS.CA)</strong>
+      <p style="font-size:12px; margin-top:4px;">${luts.news}</p>
+      <p style="font-size:12px; color:var(--green); margin-top:4px;"><strong>الخطة:</strong> المضاربة أعلى ${luts.support}، وجني ربح جزئي عند ${luts.res1}، والوقف ${luts.stop}.</p>
+    </div>
+  `;
+}
+
+function executeQuickTrade(side) {
+  const s = stocks.find(x => x.code === activeCode);
+  if (!s) return;
+  if (side === 'BUY') {
+    const qty = parseInt(prompt(`🟢 شراء سهم ${s.code} بسعر ${s.price} ج.م\nأدخل عدد الأسهم:`, s.price < 2 ? '10000' : '200'));
+    if (!qty || qty <= 0) return;
+    const existing = positions.find(p => p.code === s.code);
+    if (existing) {
+      const totalCost = existing.shares * existing.avgPrice + qty * s.price;
+      existing.shares += qty;
+      existing.avgPrice = parseFloat((totalCost / existing.shares).toFixed(3));
+    } else {
+      positions.unshift({ code: s.code, shares: qty, avgPrice: s.price });
+    }
+    tradeLogs.unshift({ action: 'شراء سريع 🟢', code: s.code, shares: qty, price: s.price, time: new Date().toLocaleTimeString('ar-EG') });
+    persistData(); renderPortfolioPage(); beep('buy');
+    alert(`✅ تم تسجيل شراء ${qty.toLocaleString()} سهم في ${s.code} بسعر ${s.price} ج.م.`);
+  } else {
+    const existing = positions.find(p => p.code === s.code);
+    const qty = parseInt(prompt(`🔴 بيع سهم ${s.code} بسعر ${s.price} ج.م\nأدخل الكمية المباعة:`, existing ? existing.shares : 200));
+    if (!qty || qty <= 0) return;
+    if (existing) {
+      existing.shares = Math.max(0, existing.shares - qty);
+      if (existing.shares === 0) positions = positions.filter(p => p.code !== s.code);
+    }
+    tradeLogs.unshift({ action: 'بيع سريع 🔴', code: s.code, shares: qty, price: s.price, time: new Date().toLocaleTimeString('ar-EG') });
+    persistData(); renderPortfolioPage(); beep('sell');
+    alert(`✅ تم تسجيل بيع ${qty.toLocaleString()} سهم من ${s.code} بسعر ${s.price} ج.م.`);
+  }
+}
+
+function copyScalpReport() {
+  const s = stocks.find(x => x.code === activeCode);
+  const sig = getScalpSignal(s);
+  const txt = `📊 تقرير وقرار المضاربة (${reportMeta.dateTitle}):\n• السهم: ${s.name} (${s.code}.CA)\n• السعر: ${s.price} ج.م\n• ${sig.headline}\n• الدعم: ${s.support} | المقاومة 1: ${s.res1} | الوقف: ${s.stop}\n\n${reportMeta.aiSummary || ''}`;
+  navigator.clipboard?.writeText(txt);
+  beep('buy');
+  alert('✅ تم نسخ التقرير وقرار المضاربة!');
+}
+
+function saveDailyReportToArchive() {
+  const tmgh = stocks.find(x => x.code === 'TMGH');
+  const luts = stocks.find(x => x.code === 'LUTS');
+  const tPct = (((tmgh.price - tmgh.prev) / tmgh.prev) * 100).toFixed(2);
+  const lPct = (((luts.price - luts.prev) / luts.prev) * 100).toFixed(2);
+  reportArchive.unshift({
+    date: `${reportMeta.dateTitle} (${new Date().toLocaleTimeString('ar-EG')})`,
+    tmgh: `${tmgh.price} (${tPct>=0?'+':''}${tPct}%)`,
+    luts: `${luts.price} (${lPct>=0?'+':''}${lPct}%)`,
+    egx30: `${reportMeta.egx30Val} (${reportMeta.egx30Chg}%)`
+  });
+  persistData(); renderPortfolioPage(); beep('buy');
+  alert('✅ تم حفظ نسخة التقرير في الأرشيف الدائم!');
+}
+
+function renderRadar() {
+  const q = document.getElementById('radarSearch').value.toLowerCase();
+  const f = document.getElementById('radarFilter').value;
+  let list = stocks.map(s => ({ ...s, sig: getScalpSignal(s) }));
+  if (q) list = list.filter(s => s.code.toLowerCase().includes(q) || s.name.toLowerCase().includes(q));
+  if (f === 'buy') list = list.filter(s => s.sig.type === 'buy');
+  if (f === 'shariah') list = list.filter(s => s.shariah);
+
+  document.getElementById('radarTableBody').innerHTML = list.map(s => `
+    <tr onclick="selectStock('${s.code}'); switchTab('scalp');" style="cursor:pointer;">
+      <td><strong>${s.code}</strong> ${s.shariah?'☪':''}<div class="muted">${s.name}</div></td>
+      <td><strong>${s.price}</strong></td>
+      <td style="color:var(--green); font-weight:800;">${s.support}</td>
+      <td style="color:var(--gold); font-weight:800;">${s.res1}</td>
+      <td style="color:var(--red); font-weight:800;">${s.stop}</td>
+      <td><span class="tag ${s.sig.tagClass}">${s.sig.shortLabel}</span></td>
+    </tr>
+  `).join('');
+}
+
+function renderPortfolioPage() {
+  let totalCost = 0, totalMarket = 0;
+  document.getElementById('positionsList').innerHTML = positions.length ? positions.map((p, i) => {
+    const st = stocks.find(x => x.code === p.code);
+    const curP = st ? st.price : p.avgPrice;
+    const cost = p.shares * p.avgPrice;
+    const mkt = p.shares * curP;
+    const pnl = mkt - cost;
+    const pct = cost > 0 ? ((pnl / cost) * 100).toFixed(2) : 0;
+    totalCost += cost; totalMarket += mkt;
+    return `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding:8px 0; border-bottom:1px solid var(--border-subtle);">
+      <div><strong>${p.code}</strong> • ${p.shares.toLocaleString()} سهم<div class="muted">متوسط: ${p.avgPrice} | حالي: ${curP}</div></div>
+      <div class="bar-row">
+        <span class="tag ${pnl>=0?'tag-green':'tag-red'}">${pnl>=0?'+':''}${pnl.toFixed(1)} ج.م (${pct}%)</span>
+        <button class="btn btn-red" style="padding:3px 8px;" onclick="deletePosition(${i})">حذف</button>
+      </div>
+    </div>`;
+  }).join('') : '<p class="muted">لا توجد صفقات مفتوحة حالياً.</p>';
+
+  const net = totalMarket - totalCost;
+  document.getElementById('portTotalCost').innerText = `${totalCost.toFixed(0)} ج.م`;
+  document.getElementById('portMarketVal').innerText = `${totalMarket.toFixed(0)} ج.م`;
+  const netEl = document.getElementById('portNetPnl');
+  netEl.innerText = `${net>=0?'+':''}${net.toFixed(1)} ج.م`;
+  netEl.style.color = net >= 0 ? 'var(--green)' : 'var(--red)';
+
+  document.getElementById('tradeLogsList').innerHTML = tradeLogs.map(l => `
+    <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--border-subtle);">
+      <span><strong>${l.action}</strong> • ${l.code} (${l.shares.toLocaleString()} @ ${l.price})</span>
+      <span class="muted">${l.time}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('reportArchiveList').innerHTML = reportArchive.map(r => `
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; padding:6px 0; border-bottom:1px solid var(--border-subtle);">
+      <strong>📅 ${r.date}</strong>
+      <span>TMGH: <strong style="color:var(--green);">${r.tmgh}</strong></span>
+      <span>LUTS: <strong style="color:var(--green);">${r.luts}</strong></span>
+    </div>
+  `).join('');
+}
+
+function manualAddPosition() {
+  const code = prompt('رمز السهم:', activeCode);
+  if (!code) return;
+  const shares = parseInt(prompt('عدد الأسهم:', '500')) || 0;
+  const avgPrice = parseFloat(prompt('سعر الشراء:', '10.00')) || 0;
+  if (shares > 0 && avgPrice > 0) {
+    positions.unshift({ code: code.toUpperCase(), shares, avgPrice });
+    persistData(); renderPortfolioPage();
+  }
+}
+function deletePosition(i) { positions.splice(i, 1); persistData(); renderPortfolioPage(); }
+function clearTradeLogs() { tradeLogs = []; persistData(); renderPortfolioPage(); }
+
+function drawChart(period) {
+  const s = stocks.find(x => x.code === activeCode);
+  if (!s) return;
+  const c = document.getElementById('priceChart');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  const ptsCount = period === 'week' ? 14 : 26;
+  const pts = [];
+  let cur = s.support * 1.008;
+  for (let i = 0; i < ptsCount - 1; i++) {
+    cur += (Math.random() - 0.45) * (s.res1 - s.support) * 0.22;
+    pts.push(cur);
+  }
+  pts.push(s.price);
+
+  const allVals = [...pts, s.support, s.res1, s.stop];
+  const minV = Math.min(...allVals) * 0.992;
+  const maxV = Math.max(...allVals) * 1.008;
+  const toY = v => c.height - 22 - ((v - minV) / (maxV - minV)) * (c.height - 44);
+
+  const drawLevel = (val, color, label) => {
+    const y = toY(val);
+    ctx.strokeStyle = color; ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(35, y); ctx.lineTo(c.width - 15, y); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = color; ctx.font = 'bold 12px Cairo';
+    ctx.fillText(`${label}: ${val}`, 40, y - 4);
+  };
+  drawLevel(s.res1, '#f59e0b', 'مقاومة 1');
+  drawLevel(s.support, '#10b981', 'دعم 1');
+  drawLevel(s.stop, '#ef4444', 'وقف');
+
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  pts.forEach((p, i) => {
+    const x = 35 + (i / (pts.length - 1)) * (c.width - 60);
+    const y = toY(p);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openEditLevelsModal() {
+  const s = stocks.find(x => x.code === activeCode);
+  document.getElementById('edSup1').value = s.support;
+  document.getElementById('edStop').value = s.stop;
+  document.getElementById('edRes1').value = s.res1;
+  document.getElementById('edRes2').value = s.res2;
+  document.getElementById('editLevelsModal').classList.add('open');
+}
+function saveEditedLevels() {
+  const s = stocks.find(x => x.code === activeCode);
+  s.support = parseFloat(document.getElementById('edSup1').value) || s.support;
+  s.stop = parseFloat(document.getElementById('edStop').value) || s.stop;
+  s.res1 = parseFloat(document.getElementById('edRes1').value) || s.res1;
+  s.res2 = parseFloat(document.getElementById('edRes2').value) || s.res2;
+  persistData(); renderAll(); closeModal('editLevelsModal'); beep('buy');
+}
+function openUpdateReportModal() {
+  document.getElementById('repDateInp').value = reportMeta.dateTitle;
+  document.getElementById('repEgx30Val').value = reportMeta.egx30Val;
+  document.getElementById('repEgx30Chg').value = reportMeta.egx30Chg;
+  document.getElementById('repEgx33Val').value = reportMeta.egx33Val;
+  document.getElementById('repEgx33Chg').value = reportMeta.egx33Chg;
+  document.getElementById('updateReportModal').classList.add('open');
+}
+function saveMarketReportMeta() {
+  reportMeta.dateTitle = document.getElementById('repDateInp').value;
+  reportMeta.egx30Val = document.getElementById('repEgx30Val').value;
+  reportMeta.egx30Chg = parseFloat(document.getElementById('repEgx30Chg').value) || 0;
+  reportMeta.egx33Val = document.getElementById('repEgx33Val').value;
+  reportMeta.egx33Chg = parseFloat(document.getElementById('repEgx33Chg').value) || 0;
+  persistData(); renderAll(); closeModal('updateReportModal'); beep('buy');
+}
+function openAddModal() { document.getElementById('addStockModal').classList.add('open'); }
+function saveNewStock() {
+  const code = document.getElementById('newCode').value.trim().toUpperCase();
+  const name = document.getElementById('newName').value.trim();
+  const price = parseFloat(document.getElementById('newPrice').value);
+  if (!code || !name || !price) return alert('أدخل الرمز والاسم والسعر');
+  const support = parseFloat(document.getElementById('newSup').value) || +(price * 0.96).toFixed(2);
+  const res1 = parseFloat(document.getElementById('newRes1').value) || +(price * 1.06).toFixed(2);
+  const stop = parseFloat(document.getElementById('newStop').value) || +(price * 0.93).toFixed(2);
+
+  stocks.unshift({
+    code, name, price, prev: price, low: support, high: res1, vol: '—',
+    support, res1, res2: +(res1 * 1.05).toFixed(2), stop, accum: 84, shariah: true,
+    news: 'سهم مضاف لمتابعة المضاربة اليومية.'
+  });
+  activeCode = code; persistData(); renderAll(); closeModal('addStockModal'); beep('buy');
+}
+
+function exportFullBackup() {
+  const data = JSON.stringify({ stocks, activeCode, reportMeta, positions, tradeLogs, reportArchive }, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `EGX-AI-Backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+function importFullBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const d = JSON.parse(e.target.result);
+      if (d.stocks) stocks = d.stocks;
+      if (d.activeCode) activeCode = d.activeCode;
+      if (d.reportMeta) reportMeta = d.reportMeta;
+      if (d.positions) positions = d.positions;
+      if (d.tradeLogs) tradeLogs = d.tradeLogs;
+      if (d.reportArchive) reportArchive = d.reportArchive;
+      persistData(); renderAll(); alert('✅ تم استعادة البيانات بنجاح!');
+    } catch(err) { alert('❌ ملف غير صالح'); }
+  };
+  reader.readAsText(file);
+}
+function resetDefaultData() {
+  if (confirm('هل تريد استعادة البيانات الافتراضية؟')) { localStorage.clear(); location.reload(); }
+}
+
+function updateSessionBadge() {
+  const now = new Date();
+  const cairoDate = new Date(now.toLocaleString('en-US', { timeZone: 'Africa/Cairo' }));
+  const day = cairoDate.getDay();
+  const mins = cairoDate.getHours() * 60 + cairoDate.getMinutes();
+  const tag = document.getElementById('sessionStatusTag');
+  if (day >= 0 && day <= 4 && mins >= 600 && mins < 870) {
+    tag.innerText = '🟢 الجلسة مفتوحة الآن'; tag.className = 'tag tag-green';
+  } else {
+    tag.innerText = '🌙 الجلسة مغلقة (10 ص)'; tag.className = 'tag tag-gold';
+  }
+}
+
+function renderAll() {
+  renderQuickTabs();
+  renderPricesPage();
+  renderScalpAndReportPage();
+  renderRadar();
+  renderPortfolioPage();
+  updateSessionBadge();
+  document.getElementById('geminiKeyInp').value = geminiApiKey;
+  document.getElementById('cloudUrlInp').value = cloudDataUrl;
+}
+
+renderAll();
+toggleAutoFetch();
+setInterval(updateSessionBadge, 30000);
+</script>
+</body>
+</html>
