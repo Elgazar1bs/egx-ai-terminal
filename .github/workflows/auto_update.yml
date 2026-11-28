@@ -1,0 +1,33 @@
+name: EGX Cloud AI Auto-Updater
+
+on:
+  schedule:
+    - cron: '*/30 8-13 * * 0-4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices-and-ai:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch EGX Prices & Run Gemini AI Analysis
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python update_cloud.py
+
+      - name: Commit & Push Updated data.json
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "EGX AI Cloud Bot"
+          git add data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "🤖 Auto-update EGX prices & Gemini AI report" && git push)
